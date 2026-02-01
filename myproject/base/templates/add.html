@@ -1,0 +1,38 @@
+
+{% extends 'main.html' %}
+
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{%  static 'home.css' %}">
+{% endblock %}
+
+
+{% block content %}
+<div class="add-page">
+
+    <div class="add-card">
+        <h1>Add New Task</h1>
+        <p>Create a task and stay organized</p>
+
+        <form method="POST" class="add-form">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>TITLE</label>
+                <input type="text" name="title" placeholder="Enter task title" required>
+            </div>
+
+            <div class="form-group">
+                <label>DESCRIPTION</label>
+                <textarea name="description" rows="5" placeholder="Enter task description" required></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Add Task
+            </button>
+        </form>
+    </div>
+
+</div>
+{% endblock %}

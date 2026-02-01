@@ -1,0 +1,174 @@
+/* Reset default styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: #f0f2f5;
+
+}
+
+/* Navbar container */
+nav {
+    background: linear-gradient(270deg, #ff4e50, #f9d423, #4facfe, #00f2fe);
+    position: sticky;
+    background-size: 800% 800%; /* for animation */
+    padding: 15px 40px;
+    border-radius: 0 0 15px 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    animation: gradientBG 15s ease infinite;
+}
+
+/* Gradient animation */
+@keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* Navbar list */
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 35px;
+}
+
+/* Navbar links */
+nav ul li a {
+    position: relative;
+    text-decoration: none;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 8px;
+    transition: all 0.4s ease;
+}
+
+/* Hover effects */
+nav ul li a:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.1);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* Animated underline */
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 5px;
+    transform: translateX(-50%);
+    width: 0;
+    height: 3px;
+    background: #ffffff;
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}
+
+nav ul li a:hover::after {
+    width: 80%;
+}
+
+/* Active link */
+nav ul li a.active {
+    color: #ffeb3b;
+}
+
+/* Responsive for mobile */
+@media screen and (max-width: 768px) {
+    nav ul {
+        flex-direction: column;
+        gap: 20px;
+        padding: 10px 0;
+    }
+}
+
+/* Logo styling */
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #ffffff;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    padding: 10px 30px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    transition: none; /* Disable hover for logo */
+}
+
+.logo:hover {
+    transform: none; /* No scale on hover */
+    box-shadow: none; /* No shadow on hover */
+}
+
+.logo::after {
+    display: none; /* No underline for logo */
+}
+
+/* Dark mode toggle button */
+.dark-toggle {
+    padding: 10px 18px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    background: #222;
+    color: #fff;
+    transition: all 0.3s ease;
+}
+
+.dark-toggle:hover {
+    background: #000;
+}
+
+/* ===================== */
+/* 🌙 DARK MODE STYLES */
+/* ===================== */
+
+body.dark {
+    background-color: #121212;
+    color: #e0e0e0;
+}
+
+/* Cards */
+body.dark .trash-card,
+body.dark .card,
+body.dark .container {
+    background: #1e1e1e;
+    color: #e0e0e0;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+}
+
+/* Headings */
+body.dark h1,
+body.dark h2,
+body.dark h3 {
+    color: #ffffff;
+}
+
+/* Paragraphs */
+body.dark p {
+    color: #cfcfcf;
+}
+
+/* Links */
+body.dark a {
+    color: #90caf9;
+}
+
+/* Navbar (if any) */
+body.dark nav {
+    background: #1a1a1a;
+}
+
+/* Buttons */
+body.dark .btn {
+    filter: brightness(1.1);
+}
+body.dark .btn:hover {
+    filter: brightness(1.3);
+}

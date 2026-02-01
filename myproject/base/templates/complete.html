@@ -1,0 +1,42 @@
+{% extends 'main.html' %}
+
+{% load static %}
+{% block css %}
+<link rel="stylesheet" href="{%  static 'home.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="complete-page">
+
+    <div class="complete-header">
+        <h1>Completed Tasks</h1>
+        <p>Well done! 🎉 Here are your completed tasks</p>
+    </div>
+
+    {% if task %}
+        <div class="complete-grid">
+            {% for i in task %}
+                <div class="complete-card">
+                    <span class="complete-id">#{{ i.id }}</span>
+
+                    <h2 class="complete-title">{{ i.title }}</h2>
+                    <p class="complete-desc">{{ i.description }}</p>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="complete-actions">
+            <a href="{% url 'delete_all_completed' %}" class="delete-all-btn">
+                Delete All
+            </a>
+        </div>
+
+    {% else %}
+        <div class="empty-complete">
+            <h2>No completed tasks</h2>
+            <p>Finish some tasks to see them here ✅</p>
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+
+
+{% extends 'main.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{%  static 'home.css' %}">
+{% endblock %}
+
+
+{% block content %}
+<div class="home-page">
+
+    <div class="home-header">
+        <h1>My Tasks</h1>
+        <p>Organize • Complete • Manage</p>
+    </div>
+
+    {% if task %}
+        <div class="task-grid">
+            {% for i in task %}
+                <div class="task-card">
+                    <span class="task-id">#{{ i.id }}</span>
+
+                    <h2 class="task-title">{{ i.title }}</h2>
+                    <p class="task-desc">{{ i.description }}</p>
+
+                    <div class="task-actions">
+                        <a href="{% url 'update' i.id %}" class="btn update">Update</a>
+                        <a href="{% url 'completed' i.id %}" class="btn complete">Complete</a>
+                        <a href="{% url 'delete' i.id %}" class="btn delete">Delete</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="global-actions">
+            <a href="{% url 'complete_all' %}" class="btn complete-all">Complete All</a>
+            <a href="{% url 'delete_all' %}" class="btn delete-all">Delete All</a>
+        </div>
+
+    {% else %}
+        <div class="empty-box">
+            <h2>No Tasks Found</h2>
+            <p>Add a task to get started 🚀</p>
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}

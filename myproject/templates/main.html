@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <title>Document</title>
+    {% block css %}
+    {% endblock %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    
+    {% include 'nav.html' %}
+
+    <!-- Dark Mode JS (after navbar so button exists) -->
+    <script>
+        const toggleBtn = document.getElementById("darkToggle");
+        const body = document.body;
+
+        if (toggleBtn) {  // check if button exists
+            if (localStorage.getItem("darkMode") === "enabled") {
+                body.classList.add("dark");
+                toggleBtn.innerText = "☀️ Light Mode";
+            }
+
+            toggleBtn.addEventListener("click", () => {
+                body.classList.toggle("dark");
+
+                if (body.classList.contains("dark")) {
+                    localStorage.setItem("darkMode", "enabled");
+                    toggleBtn.innerText = "☀️ Light Mode";
+                } else {
+                    localStorage.setItem("darkMode", "disabled");
+                    toggleBtn.innerText = "🌙 Dark Mode";
+                }
+            });
+        }
+    </script>
+
+    {% block content %}
+    {% endblock %}
+</body>
+</html>
